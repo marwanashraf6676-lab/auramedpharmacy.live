@@ -779,7 +779,10 @@
           </span>
 
         </div>
-
+<div class="pointsValue">
+  <span class="unit">Cashback EGP</span>
+  <span id="cashbackValue">0</span>
+</div>
       </div>
 
 
@@ -1095,6 +1098,25 @@
           if (match) {
             errorMsg.textContent = "";
             pointsValue.textContent = match.points || "0";
+var totalPoints = Number(match.points) || 0;
+var cashbackRate = 0;
+
+if (totalPoints >= 500 && totalPoints <= 1500) {
+  cashbackRate = 0.06;
+} else if (totalPoints <= 3000 && totalPoints > 1501) {
+  cashbackRate = 0.08;
+} else if (totalPoints <= 5000 && totalPoints > 3001) {
+  cashbackRate = 0.10;
+} else if (totalPoints <= 7500 && totalPoints > 5001) {
+  cashbackRate = 0.12;
+} else if (totalPoints > 7501) {
+  cashbackRate = 0.14;
+}
+
+document.getElementById("cashbackValue").textContent =
+  (totalPoints * cashbackRate).toLocaleString("en-US", {
+    maximumFractionDigits: 2
+  });
             pointsBox.style.display = "flex";
             pointsBox.classList.remove("show");
             void pointsBox.offsetWidth;
