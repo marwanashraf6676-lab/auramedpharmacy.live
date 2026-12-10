@@ -602,17 +602,15 @@
       <div class="icon-wrap">
 
         <a
-          class="icon-btn img-btn ip"
-          href="#"
-          onclick="return false;"
-        >
-
-          <img
-            src="instapay.png"
-            alt="InstaPay"
-          >
-
-        </a>
+  class="icon-btn img-btn ip"
+  href="#"
+  onclick="openInstaDetails(); return false;"
+>
+  <img
+    src="instapay.png"
+    alt="InstaPay"
+  >
+</a>
 
         <span class="icon-label">
           InstaPay
@@ -1283,6 +1281,266 @@ document.getElementById("cashbackValue").textContent =
       };
 
   </script>
+<style>
+.insta-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  z-index: 99999;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
 
+.insta-box {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 22px;
+  border-radius: 16px;
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.insta-box h3 {
+  text-align: center;
+  margin-top: 0;
+}
+
+.insta-field {
+  margin: 18px 0;
+}
+
+.insta-copy-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.insta-copy-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f8f8f8;
+}
+
+.insta-copy-row button {
+  padding: 10px 15px;
+  background: #16865b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.insta-close {
+  width: 100%;
+  padding: 13px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+<style>
+.insta-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 99999;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.insta-box {
+  background: #000;
+  color: #D4AF37;
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  border: 1px solid #D4AF37;
+  border-radius: 16px;
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+  font-weight: bold;
+}
+
+.insta-box * {
+  font-weight: bold;
+}
+
+.insta-box h3 {
+  text-align: center;
+  color: #D4AF37;
+  font-size: 22px;
+  margin: 0 0 25px;
+}
+
+.insta-field {
+  margin: 22px 0;
+}
+
+.insta-field > b {
+  display: block;
+  color: #D4AF37;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.insta-copy-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.insta-copy-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 13px 10px;
+  border: 1px solid #D4AF37;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #111;
+  color: #D4AF37;
+  font-weight: bold;
+  text-align: center;
+}
+
+.insta-copy-row button {
+  padding: 13px 17px;
+  background: #D4AF37;
+  color: #000;
+  border: 1px solid #D4AF37;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.insta-close {
+  width: 100%;
+  padding: 14px;
+  background: #000;
+  color: #D4AF37;
+  border: 1px solid #D4AF37;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+}
+</style>
+
+<div class="insta-overlay" id="instaDetails">
+  <div class="insta-box">
+
+    <h3>تفاصيل التحويل البنكي</h3>
+
+    <div class="insta-field">
+      <b>رقم الحساب</b>
+      <div class="insta-copy-row">
+        <input value="100079339509" readonly id="instaAccount" dir="ltr">
+        <button onclick="copyInsta('instaAccount',this)">نسخ</button>
+      </div>
+    </div>
+
+    <div class="insta-field">
+      <b>اسم البنك</b>
+      <div class="insta-copy-row">
+        <input value="البنك التجاري الدولي (CIB)" readonly id="instaBank">
+        <button onclick="copyInsta('instaBank',this)">نسخ</button>
+      </div>
+    </div>
+
+    <div class="insta-field">
+      <b>اسم المستفيد</b>
+      <div class="insta-copy-row">
+        <input value="صيدليه اوراميد" readonly id="instaBeneficiary">
+        <button onclick="copyInsta('instaBeneficiary',this)">نسخ</button>
+      </div>
+    </div>
+<style>
+.insta-steps {
+  margin-top: 25px;
+  padding: 16px;
+  background: #111;
+  border: 1px solid #D4AF37;
+  border-radius: 12px;
+  color: #D4AF37;
+  font-weight: bold;
+}
+
+.insta-steps h4 {
+  text-align: center;
+  font-size: 20px;
+  margin: 0 0 18px;
+  color: #D4AF37;
+  font-weight: bold;
+}
+
+.insta-steps p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 13px 0;
+  font-weight: bold;
+  color: #D4AF37;
+}
+</style>
+
+<div class="insta-steps">
+  <h4>خطوات التحويل</h4>
+
+  <p>1- قم بفتح تطبيق InstaPay</p>
+
+  <p>2- قم باختيار تحويل إلى حساب بنكي</p>
+
+  <p>3- قم بوضع رقم الحساب البنكي</p>
+
+  <p>4- اختار البنك</p>
+
+  <p>5- قم بوضع اسم المستفيد</p>
+</div>
+    <button class="insta-close" onclick="closeInstaDetails()">
+      إغلاق
+    </button>
+
+  </div>
+</div>
+
+<script>
+function openInstaDetails() {
+  document.getElementById('instaDetails').style.display = 'flex';
+}
+
+function closeInstaDetails() {
+  document.getElementById('instaDetails').style.display = 'none';
+}
+
+function copyInsta(id, btn) {
+  const input = document.getElementById(id);
+
+  input.select();
+  input.setSelectionRange(0, 99999);
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(input.value).then(() => {
+      btn.innerText = 'تم النسخ ✓';
+      setTimeout(() => btn.innerText = 'نسخ', 1500);
+    });
+  } else {
+    const success = document.execCommand('copy');
+    btn.innerText = success ? 'تم النسخ ✓' : 'انسخ يدوياً';
+    setTimeout(() => btn.innerText = 'نسخ', 1500);
+  }
+}
+</script>
 </body>
 </html>
